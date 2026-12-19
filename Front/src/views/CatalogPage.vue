@@ -62,14 +62,14 @@
               </span>
               <span class="cat-card-text">
                 <span class="cat-card-name">{{ category.name }}</span>
-                <span class="cat-card-count">{{ countLabel(totalCount(category)) }}</span>
+                <span class="cat-card-count">{{ countLabel(categoryTotal(category)) }}</span>
               </span>
             </router-link>
             <ul v-if="category.children?.length" class="cat-subs">
               <li v-for="sub in category.children" :key="sub.id">
                 <router-link :to="`/catalog/${sub.slug}`" class="cat-sub-link">
                   <span>{{ sub.name }}</span>
-                  <span class="cat-sub-count">{{ totalCount(sub) }}</span>
+                  <span class="cat-sub-count">{{ categoryTotal(sub) }}</span>
                 </router-link>
               </li>
             </ul>
@@ -102,6 +102,7 @@ import { ref, onMounted, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { categoriesAPI, getImageUrl } from "@/api";
 import type { Category } from "@/types";
+import { categoryTotal } from "@/utils/categoryTree";
 import ProductListing from "@/components/catalog/ProductListing.vue";
 
 const route = useRoute();
@@ -109,11 +110,6 @@ const router = useRouter();
 const categories = ref<Category[]>([]);
 const loading = ref(true);
 const error = ref<string | null>(null);
-
-/** Products in a section including all its subsections (the section page lists them all). */
-function totalCount(c: Category): number {
-  return (c.products_count || 0) + (c.children || []).reduce((n, ch) => n + totalCount(ch), 0);
-}
 
 function countLabel(n: number): string {
   const d10 = n % 10,

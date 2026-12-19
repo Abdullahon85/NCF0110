@@ -17,7 +17,9 @@ services:
       SQLITE_PATH: /data/db.sqlite3
       MEDIA_ROOT: /data/media
     ports:
-      - "${HTTP_PORT:-8080}:8000"     # site + admin panel + /api + /media
+      # site + admin panel + /api + /media. Only the reverse proxy on this server may reach
+      # the port: opened to the internet it lets anyone fake X-Forwarded-For and guess passwords.
+      - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8080}:8000"
     volumes:
       - ncf-data:/data                # DATABASE AND IMAGES: never delete this volume
     restart: unless-stopped

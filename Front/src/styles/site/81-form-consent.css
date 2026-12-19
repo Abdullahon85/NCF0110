@@ -1,0 +1,43 @@
+/* Consent checkbox in the public forms (components/FormConsent.vue). */
+
+.site .form-consent {
+  margin: 4px 0 16px;
+}
+
+.site .form-consent__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--site-ink);
+  cursor: pointer;
+}
+
+.site .form-consent__label input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--site-brand);
+  cursor: pointer;
+}
+
+.site .form-consent__label a {
+  color: var(--site-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site .form-consent__note {
+  margin: 6px 0 0 30px;
+  font-size: 13px;
+  color: var(--site-muted);
+}
+
+.site .form-consent .field-error {
+  display: block;
+  margin: 6px 0 0 30px;
+  color: var(--site-danger);
+}

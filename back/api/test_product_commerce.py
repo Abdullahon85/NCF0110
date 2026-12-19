@@ -116,6 +116,7 @@ class ProductCommerceApiTest(TestCase):
                 "customer_name": "Ali",
                 "customer_phone": "+998901234567",
                 "items": [{"product": self.product.id, "quantity": 2}],
+                "consent": True,
             },
             content_type="application/json",
         )

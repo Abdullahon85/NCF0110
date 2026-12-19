@@ -27,7 +27,7 @@ class PublicWriteThrottleTest(TestCase):
     def _contact(self, xff):
         return self.api.post(
             "/api/contact/message/",
-            {"name": "A", "email": "a@a.uz", "message": "hi"},
+            {"name": "A", "email": "a@a.uz", "message": "hi", "consent": True},
             format="json",
             REMOTE_ADDR="10.0.0.1",
             HTTP_X_FORWARDED_FOR=xff,
@@ -48,7 +48,7 @@ class PublicWriteThrottleTest(TestCase):
             self._contact("203.0.113.7")
         r = self.api.post(
             f"/api/products/{self.product.slug}/reviews/",
-            {"author_name": "A", "rating": 5, "text": "ok"},
+            {"author_name": "A", "rating": 5, "text": "ok", "consent": True},
             format="json",
             REMOTE_ADDR="10.0.0.1",
             HTTP_X_FORWARDED_FOR="203.0.113.7",
@@ -103,19 +103,21 @@ class ModerationAndLimitsTest(TestCase):
     def _review(self, text, rating=5):
         return self.api.post(
             "/api/products/cam/reviews/",
-            {"author_name": "A", "rating": rating, "text": text},
+            {"author_name": "A", "rating": rating, "text": text, "consent": True},
             format="json",
         )
 
     def _question(self, text):
         return self.api.post(
-            "/api/products/cam/questions/", {"author_name": "A", "text": text}, format="json"
+            "/api/products/cam/questions/",
+            {"author_name": "A", "text": text, "consent": True},
+            format="json",
         )
 
     def _contact(self, message):
         return self.api.post(
             "/api/contact/message/",
-            {"name": "A", "email": "a@a.uz", "message": message},
+            {"name": "A", "email": "a@a.uz", "message": message, "consent": True},
             format="json",
         )
 
@@ -136,6 +138,7 @@ class ModerationAndLimitsTest(TestCase):
                 "customer_telegram": "",
                 "comment": comment,
                 "items": [item],
+                "consent": True,
             },
             format="json",
         )
@@ -173,7 +176,7 @@ class ModerationAndLimitsTest(TestCase):
     def test_review_for_unknown_product_is_404(self):
         r = self.api.post(
             "/api/products/nope/reviews/",
-            {"author_name": "A", "rating": 5, "text": "t"},
+            {"author_name": "A", "rating": 5, "text": "t", "consent": True},
             format="json",
         )
         self.assertEqual(r.status_code, 404)
@@ -198,7 +201,12 @@ class OrderBudgetTest(TestCase):
         item = {"product": self.product.id, "quantity": 1}
         return self.api.post(
             "/api/orders/",
-            {"customer_name": "A", "customer_phone": "+998901234567", "items": [item]},
+            {
+                "customer_name": "A",
+                "customer_phone": "+998901234567",
+                "items": [item],
+                "consent": True,
+            },
             format="json",
             **self.net,
         )
@@ -207,7 +215,7 @@ class OrderBudgetTest(TestCase):
         for _ in range(30):
             self.api.post(
                 "/api/contact/message/",
-                {"name": "A", "email": "a@a.uz", "message": "hi"},
+                {"name": "A", "email": "a@a.uz", "message": "hi", "consent": True},
                 format="json",
                 **self.net,
             )

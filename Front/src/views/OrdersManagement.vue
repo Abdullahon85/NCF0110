@@ -135,6 +135,10 @@
                   <div v-if="order.comment" class="order-comment">
                     <strong>Комментарий:</strong> {{ order.comment }}
                   </div>
+                  <div class="order-comment">
+                    <strong>Согласие на обработку данных:</strong>
+                    {{ order.consent_at ? formatDate(order.consent_at) : "нет отметки" }}
+                  </div>
                   <table class="order-items-table">
                     <thead>
                       <tr>
@@ -223,6 +227,7 @@ interface OrderData {
   comment: string;
   status: string;
   created_at: string;
+  consent_at: string | null;
   items: OrderItemData[];
 }
 

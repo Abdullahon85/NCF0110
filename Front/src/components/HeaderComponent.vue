@@ -222,6 +222,7 @@
                 class="mega-cat-item"
                 :class="{ active: hoveredCat?.id === cat.id }"
                 @mouseenter="hoveredCat = cat"
+                @focusin="hoveredCat = cat"
               >
                 <router-link :to="`/catalog/${cat.slug}`" @click="megaOpen = false">
                   <div class="mega-cat-thumb">
@@ -242,7 +243,7 @@
                     </svg>
                   </div>
                   <span class="mega-cat-name">{{ cat.name }}</span>
-                  <span class="mega-cat-count">{{ cat.products_count }}</span>
+                  <span class="mega-cat-count">{{ categoryTotal(cat) }}</span>
                   <svg
                     class="mega-cat-arrow"
                     width="14"
@@ -278,52 +279,44 @@
             </div>
           </div>
 
-          <!-- Right: visual scene panel -->
-          <div class="mega-panel">
-            <Transition name="scene" mode="out-in">
-              <router-link
-                v-if="hoveredCat"
-                :key="hoveredCat.id"
-                :to="`/catalog/${hoveredCat.slug}`"
-                class="mega-scene"
-                @click="megaOpen = false"
+          <!-- Right: subsections of the highlighted section -->
+          <div v-if="hoveredCat" :key="hoveredCat.id" class="mega-panel">
+            <div class="mega-panel-head">
+              <h3 class="mega-panel-title">{{ hoveredCat.name }}</h3>
+              <span class="mega-panel-count">
+                {{ categoryTotal(hoveredCat) }} {{ itemWord(categoryTotal(hoveredCat)) }}
+              </span>
+            </div>
+            <ul v-if="hoveredCat.children?.length" class="mega-subs">
+              <li v-for="sub in hoveredCat.children" :key="sub.id">
+                <router-link
+                  :to="`/catalog/${sub.slug}`"
+                  class="mega-sub-link"
+                  @click="megaOpen = false"
+                >
+                  <span>{{ sub.name }}</span>
+                  <span class="mega-sub-count">{{ categoryTotal(sub) }}</span>
+                </router-link>
+              </li>
+            </ul>
+            <router-link
+              :to="`/catalog/${hoveredCat.slug}`"
+              class="mega-panel-all"
+              @click="megaOpen = false"
+            >
+              Смотреть все товары раздела
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
               >
-                <!-- Background image -->
-                <div
-                  class="mega-scene-bg"
-                  :style="hoveredCat.image ? `background-image:url(${hoveredCat.image})` : ''"
-                ></div>
-                <!-- Gradient overlay -->
-                <div class="mega-scene-overlay"></div>
-                <!-- Content -->
-                <div class="mega-scene-content">
-                  <span class="mega-scene-badge">
-                    {{ hoveredCat.products_count }}
-                    {{
-                      hoveredCat.products_count === 1
-                        ? "товар"
-                        : hoveredCat.products_count < 5
-                          ? "товара"
-                          : "товаров"
-                    }}
-                  </span>
-                  <h3 class="mega-scene-title">{{ hoveredCat.name }}</h3>
-                  <span class="mega-scene-cta">
-                    Смотреть все
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                    >
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </router-link>
-            </Transition>
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </router-link>
           </div>
         </div>
       </div>
@@ -341,6 +334,8 @@ import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { categoriesAPI } from "@/api";
 import type { Category } from "@/types";
+import { categoryTotal } from "@/utils/categoryTree";
+import { itemWord } from "@/utils/cartOrder";
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
 import { useCompareStore } from "@/stores/useCompareStore";
 import { useCartStore } from "@/stores/useCartStore";

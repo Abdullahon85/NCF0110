@@ -1,11 +1,14 @@
 # api/serializers.py
-# Limits for text sent by anonymous visitors (spam protection, no DB migration).
+import re
+
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
+from django.utils import timezone
 from rest_framework import serializers
 
 from .categories import category_ancestors
+from .legal import CONSENT_REQUIRED, CONSENT_VERSION
 from .models import (
     AboutContent,
     Banner,
@@ -29,6 +32,7 @@ from .models import (
 from .pricing import discount_percent
 from .validators import validate_safe_link
 
+# Limits for text sent by anonymous visitors (spam protection, no DB migration).
 REVIEW_TEXT_MAX_LENGTH = 2000
 QUESTION_TEXT_MAX_LENGTH = 1000
 CONTACT_MESSAGE_MAX_LENGTH = 3000
@@ -366,6 +370,9 @@ class ContactInfoSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactInfo
         fields = [
+            "company_name",
+            "tax_id",
+            "legal_address",
             "phone",
             "email",
             "address",
@@ -378,14 +385,36 @@ class ContactInfoSerializer(serializers.ModelSerializer):
         ]
 
 
-class ContactMessageSerializer(serializers.ModelSerializer):
+class PublicFormMixin(serializers.Serializer):
+    """Forms that collect personal data: a new record needs the visitor's consent,
+    its time and the policy edition are saved with the record."""
+
+    consent = serializers.BooleanField(
+        write_only=True,
+        error_messages=dict.fromkeys(("required", "null", "invalid"), CONSENT_REQUIRED),
+    )
+
+    def validate_consent(self, value):
+        if not value:
+            raise serializers.ValidationError(CONSENT_REQUIRED)
+        return value
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        if attrs.pop("consent", False) and self.instance is None:
+            attrs["consent_at"] = timezone.now()
+            attrs["consent_version"] = CONSENT_VERSION
+        return attrs
+
+
+class ContactMessageSerializer(PublicFormMixin, serializers.ModelSerializer):
     class Meta:
         model = ContactMessage
-        fields = ["name", "email", "message"]
+        fields = ["name", "email", "message", "consent"]
         extra_kwargs = {"message": {"max_length": CONTACT_MESSAGE_MAX_LENGTH}}
 
 
-class ProductReviewSerializer(serializers.ModelSerializer):
+class ProductReviewSerializer(PublicFormMixin, serializers.ModelSerializer):
     class Meta:
         model = ProductReview
         fields = [
@@ -398,6 +427,7 @@ class ProductReviewSerializer(serializers.ModelSerializer):
             "is_published",
             "admin_reply",
             "admin_reply_date",
+            "consent",
         ]
         read_only_fields = [
             "id",
@@ -410,7 +440,7 @@ class ProductReviewSerializer(serializers.ModelSerializer):
         extra_kwargs = {"text": {"max_length": REVIEW_TEXT_MAX_LENGTH}}
 
 
-class ProductQuestionSerializer(serializers.ModelSerializer):
+class ProductQuestionSerializer(PublicFormMixin, serializers.ModelSerializer):
     class Meta:
         model = ProductQuestion
         fields = [
@@ -422,6 +452,7 @@ class ProductQuestionSerializer(serializers.ModelSerializer):
             "is_published",
             "admin_reply",
             "admin_reply_date",
+            "consent",
         ]
         read_only_fields = [
             "id",
@@ -686,6 +717,9 @@ class ContactInfoAdminSerializer(serializers.ModelSerializer):
         model = ContactInfo
         fields = [
             "id",
+            "company_name",
+            "tax_id",
+            "legal_address",
             "phone",
             "email",
             "address",
@@ -742,8 +776,8 @@ class ProductQuestionAdminSerializer(serializers.ModelSerializer):
 class ContactMessageAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactMessage
-        fields = ["id", "name", "email", "message", "created_at", "is_processed"]
-        read_only_fields = ["name", "email", "message", "created_at"]
+        fields = ["id", "name", "email", "message", "created_at", "is_processed", "consent_at"]
+        read_only_fields = ["name", "email", "message", "created_at", "consent_at"]
 
 
 class ImageAdminSerializer(serializers.ModelSerializer):
@@ -812,7 +846,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
         read_only_fields = ["product_name", "product_sku", "price"]
 
 
-class OrderSerializer(serializers.ModelSerializer):
+class OrderSerializer(PublicFormMixin, serializers.ModelSerializer):
     items = OrderItemSerializer(many=True)
 
     class Meta:
@@ -827,6 +861,7 @@ class OrderSerializer(serializers.ModelSerializer):
             "status",
             "created_at",
             "items",
+            "consent",
         ]
         read_only_fields = ["id", "status", "created_at"]
         extra_kwargs = {"comment": {"max_length": ORDER_COMMENT_MAX_LENGTH}}
@@ -865,7 +900,8 @@ class OrderAdminSerializer(OrderSerializer):
     """Сериализатор для администратора - включает статус"""
 
     class Meta(OrderSerializer.Meta):
-        read_only_fields = ["id", "created_at"]
+        fields = [*OrderSerializer.Meta.fields, "consent_at"]
+        read_only_fields = ["id", "created_at", "consent_at"]
 
 
 class InfoPageListSerializer(serializers.ModelSerializer):
@@ -880,9 +916,33 @@ class InfoPageSerializer(serializers.ModelSerializer):
         fields = ["slug", "title", "content", "updated_at"]
 
 
+# Pages created as drafts with places for the company details: [ИНН], [EMAIL]...
+LEGAL_PAGES = frozenset({"privacy", "offer"})
+UNFILLED_PLACE = re.compile(r"\[[A-ZА-ЯЁ][^\]]*\]|\(ЗАПОЛНИТЬ[^)]*\)")
+
+
 class InfoPageAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = InfoPage
         fields = ["id", "title", "slug", "content", "order", "is_published", "updated_at"]
         read_only_fields = ["updated_at"]
         extra_kwargs = {"slug": {"required": False}}
+
+    def validate_slug(self, slug):
+        if self.instance and self.instance.slug in LEGAL_PAGES and slug != self.instance.slug:
+            raise serializers.ValidationError(
+                f"Адрес этой страницы менять нельзя, на него ссылаются формы сайта: {self.instance.slug}"
+            )
+        return slug
+
+    def validate(self, attrs):
+        def value(name, default):
+            return attrs.get(name, getattr(self.instance, name, default))
+
+        if value("slug", "") in LEGAL_PAGES and value("is_published", True):
+            place = UNFILLED_PLACE.search(value("content", ""))
+            if place:
+                raise serializers.ValidationError(
+                    {"content": f"Перед публикацией заполните место {place.group()}."}
+                )
+        return attrs

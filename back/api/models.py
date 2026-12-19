@@ -348,6 +348,12 @@ class AboutContent(models.Model):
 
 
 class ContactInfo(models.Model):
+    # Legal details of the seller, shown in the footer.
+    company_name = models.CharField(
+        max_length=200, blank=True, default="", verbose_name="Юридическое название"
+    )
+    tax_id = models.CharField(max_length=20, blank=True, default="", verbose_name="ИНН")
+    legal_address = models.TextField(blank=True, default="", verbose_name="Юридический адрес")
     phone = models.CharField(max_length=50, verbose_name="Телефон")
     email = models.EmailField(verbose_name="Email")
     address = models.TextField(verbose_name="Адрес")
@@ -374,7 +380,21 @@ class ContactInfo(models.Model):
         super().save(*args, **kwargs)
 
 
-class ContactMessage(models.Model):
+class ConsentRecord(models.Model):
+    """When the visitor agreed to the privacy policy and to which edition of it.
+
+    Empty for rows created before the consent checkbox appeared on the site."""
+
+    consent_at = models.DateTimeField(null=True, blank=True, verbose_name="Согласие получено")
+    consent_version = models.CharField(
+        max_length=20, blank=True, default="", verbose_name="Редакция политики"
+    )
+
+    class Meta:
+        abstract = True
+
+
+class ContactMessage(ConsentRecord):
     name = models.CharField(max_length=100, verbose_name="Имя")
     email = models.EmailField(verbose_name="Email")
     message = models.TextField(verbose_name="Сообщение")
@@ -390,7 +410,7 @@ class ContactMessage(models.Model):
         return f"Сообщение от {self.name} ({self.created_at.strftime('%d.%m.%Y')})"
 
 
-class Order(models.Model):
+class Order(ConsentRecord):
     STATUS_CHOICES = [
         ("new", "Новый"),
         ("processing", "В обработке"),
@@ -469,7 +489,7 @@ class Banner(models.Model):
         return self.title or f"Баннер #{self.pk}"
 
 
-class ProductReview(models.Model):
+class ProductReview(ConsentRecord):
     product = models.ForeignKey(
         Product, on_delete=models.CASCADE, related_name="reviews", verbose_name="Товар"
     )
@@ -492,7 +512,7 @@ class ProductReview(models.Model):
         return f"Отзыв от {self.author_name} на {self.product.name}"
 
 
-class ProductQuestion(models.Model):
+class ProductQuestion(ConsentRecord):
     product = models.ForeignKey(
         Product, on_delete=models.CASCADE, related_name="questions", verbose_name="Товар"
     )

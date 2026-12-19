@@ -34,7 +34,8 @@ class InfoPagesTest(TestCase):
         self.assertEqual(self.client.get("/api/pages/chernovik/").status_code, 404)
 
     def test_admin_crud_and_slug_from_title(self):
-        self.assertEqual(len(self.admin.get("/api/admin/pages/").json()["results"]), 3)
+        # 3 from this test + the two legal drafts of migration 0050
+        self.assertEqual(len(self.admin.get("/api/admin/pages/").json()["results"]), 5)
         r = self.admin.post(
             "/api/admin/pages/", {"title": "Гарантия", "content": "12 мес"}, format="json"
         )

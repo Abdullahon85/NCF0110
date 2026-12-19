@@ -37,8 +37,25 @@
         </div>
         <form class="card-body" @submit.prevent="saveContact">
           <div class="form-group">
+            <label>Юридическое название</label>
+            <input
+              v-model="contact.company_name"
+              type="text"
+              maxlength="200"
+              placeholder="ООО «...»"
+            />
+          </div>
+          <div class="form-group">
+            <label>ИНН</label>
+            <input v-model="contact.tax_id" type="text" maxlength="20" />
+          </div>
+          <div class="form-group">
+            <label>Юридический адрес</label>
+            <textarea v-model="contact.legal_address" rows="2"></textarea>
+          </div>
+          <div class="form-group">
             <label>Телефон *</label>
-            <input v-model="contact.phone" type="tel" required placeholder="+7 (XXX) XXX-XX-XX" />
+            <input v-model="contact.phone" type="tel" required placeholder="+998 XX XXX-XX-XX" />
           </div>
           <div class="form-group">
             <label>Email *</label>
@@ -116,6 +133,9 @@ const aboutError = ref("");
 const aboutSuccess = ref(false);
 
 const contact = reactive({
+  company_name: "",
+  tax_id: "",
+  legal_address: "",
   phone: "",
   email: "",
   address: "",
@@ -148,6 +168,9 @@ async function loadSettings() {
       about.image = aboutRes.data.image || "";
     }
     if (contactRes.data) {
+      contact.company_name = contactRes.data.company_name || "";
+      contact.tax_id = contactRes.data.tax_id || "";
+      contact.legal_address = contactRes.data.legal_address || "";
       contact.phone = contactRes.data.phone || "";
       contact.email = contactRes.data.email || "";
       contact.address = contactRes.data.address || "";

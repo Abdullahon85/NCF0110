@@ -523,7 +523,7 @@
             <div v-if="showReviewForm" class="rw-form">
               <h4 class="rw-form-title">Ваш отзыв</h4>
               <div class="rw-form-field">
-                <label>Ваше имя</label>
+                <label>Имя или псевдоним</label>
                 <input
                   v-model="reviewForm.author_name"
                   type="text"
@@ -566,10 +566,16 @@
                   placeholder="Напишите ваш отзыв..."
                 ></textarea>
               </div>
+              <FormConsent v-model="reviewForm.consent" publishes-name />
               <div class="rw-form-actions">
                 <button
                   class="rw-submit-btn"
-                  :disabled="!reviewForm.author_name || !reviewForm.text || reviewForm.rating === 0"
+                  :disabled="
+                    !reviewForm.author_name ||
+                    !reviewForm.text ||
+                    reviewForm.rating === 0 ||
+                    !reviewForm.consent
+                  "
                   @click="submitReview"
                 >
                   Отправить
@@ -654,7 +660,7 @@
             <div v-if="showQuestionForm" class="rw-form">
               <h4 class="rw-form-title">Ваш вопрос</h4>
               <div class="rw-form-field">
-                <label>Ваше имя</label>
+                <label>Имя или псевдоним</label>
                 <input
                   v-model="questionForm.author_name"
                   type="text"
@@ -671,10 +677,13 @@
                   placeholder="Напишите ваш вопрос..."
                 ></textarea>
               </div>
+              <FormConsent v-model="questionForm.consent" publishes-name />
               <div class="rw-form-actions">
                 <button
                   class="rw-submit-btn"
-                  :disabled="!questionForm.author_name || !questionForm.text"
+                  :disabled="
+                    !questionForm.author_name || !questionForm.text || !questionForm.consent
+                  "
                   @click="submitQuestion"
                 >
                   Отправить
@@ -795,6 +804,7 @@ import { ref, onMounted, computed, watch } from "vue";
 import { textToHtml, truncateText } from "@/utils/richText";
 import { fileSize, priceView, stockLabel } from "@/utils/productView";
 import { useRoute } from "vue-router";
+import FormConsent from "@/components/FormConsent.vue";
 import { productsAPI, contactAPI, reviewsAPI, questionsAPI, similarProductsAPI } from "@/api";
 import ImageGalleryComponent from "@/components/ImageGalleryComponent.vue";
 import ProductCard from "@/components/ProductCard.vue";
@@ -830,8 +840,8 @@ const LIST_PAGE_SIZE = 100;
 const similarProducts = ref<Product[]>([]);
 const showReviewForm = ref(false);
 const showQuestionForm = ref(false);
-const reviewForm = ref({ author_name: "", rating: 0, text: "" });
-const questionForm = ref({ author_name: "", text: "" });
+const reviewForm = ref({ author_name: "", rating: 0, text: "", consent: false });
+const questionForm = ref({ author_name: "", text: "", consent: false });
 // New reviews/questions are hidden until a moderator publishes them.
 const reviewNotice = ref("");
 const questionNotice = ref("");
@@ -909,7 +919,7 @@ const submitReview = async () => {
     } else {
       reviewNotice.value = "Спасибо! Отзыв появится после проверки модератором.";
     }
-    reviewForm.value = { author_name: "", rating: 0, text: "" };
+    reviewForm.value = { author_name: "", rating: 0, text: "", consent: false };
     showReviewForm.value = false;
   } catch (err) {
     console.error("Failed to submit review:", err);
@@ -927,7 +937,7 @@ const submitQuestion = async () => {
     } else {
       questionNotice.value = "Спасибо! Вопрос появится после проверки модератором.";
     }
-    questionForm.value = { author_name: "", text: "" };
+    questionForm.value = { author_name: "", text: "", consent: false };
     showQuestionForm.value = false;
   } catch (err) {
     console.error("Failed to submit question:", err);

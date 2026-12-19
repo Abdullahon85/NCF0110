@@ -165,6 +165,7 @@
   letter-spacing: 0;
   text-transform: none;
   text-decoration: none;
+  white-space: nowrap;
   background: none;
 }
 
@@ -254,81 +255,44 @@
   background: var(--site-ink);
 }
 
-/* Mega menu (desktop) */
-.site .mega-menu {
-  background: var(--site-surface);
-  border-top: 1px solid var(--site-line);
-  border-bottom: 1px solid var(--site-line);
-  box-shadow: 0 16px 32px rgba(17, 26, 21, 0.1);
+/* Tablet: the full menu stays, so free the room for it (width of the drawer: 768px,
+   the same as in HeaderComponent.vue). */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .site .header .navbar {
+    gap: 12px;
+  }
+
+  .site .header :is(.search-container, .search-wrapper, .search-input) {
+    min-width: 0;
+  }
+
+  .site .header .search-wrapper {
+    width: 100%;
+  }
+
+  /* the same link is in the menu */
+  .site .header .navbar .header-promo-link {
+    display: none;
+  }
+
+  .site .header .nav-menu {
+    gap: 0;
+  }
+
+  .site .header .nav-menu a {
+    padding: 0 10px;
+  }
 }
 
-.site .mega-overlay {
-  background: rgba(17, 26, 21, 0.25);
-  backdrop-filter: none;
-}
-
-.site .mega-left {
-  background: var(--site-paper);
-  border-right: 1px solid var(--site-line);
-}
-
-.site .mega-cat-item a {
-  color: var(--site-ink-2) !important;
-  border-radius: var(--site-radius-ctl);
-}
-
-.site .mega-cat-item a:hover,
-.site .mega-cat-item.active a {
-  background: var(--site-surface);
-  color: var(--site-brand) !important;
-}
-
-.site .mega-cat-item.active a::after {
-  background: var(--site-brand);
-}
-
-.site .mega-cat-thumb {
-  background: var(--site-surface);
-  border: 1px solid var(--site-line);
-  color: var(--site-muted);
-}
-
-.site .mega-cat-count,
-.site .mega-cat-item a:hover .mega-cat-count {
-  background: var(--site-surface);
-  color: var(--site-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.site .mega-cat-arrow {
-  color: var(--site-line-strong);
-}
-
-.site .mega-left-footer {
-  border-top: 1px solid var(--site-line);
-}
-
-.site .mega-all-link,
-.site .mega-all-link:hover {
-  background: var(--site-brand);
-  border-color: var(--site-brand);
-  color: #fff !important;
-}
-
-.site .mega-scene-bg {
-  background-color: var(--site-deep);
-}
-
-.site .mega-scene-badge {
-  background: var(--site-signal);
-  border: 0;
-  color: var(--site-ink);
-  text-transform: none;
-  letter-spacing: 0;
+@media (min-width: 769px) and (max-width: 960px) {
+  .site .header .logo .logo-name,
+  .site .header .nav-menu > li:nth-child(2) {
+    display: none;
+  }
 }
 
 /* Mobile menu (drawer) */
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .site .header .navbar {
     min-height: 60px;
     gap: 8px;
@@ -340,8 +304,12 @@
 
   .site .header .nav-menu {
     background: var(--site-surface);
-    border-left: 1px solid var(--site-line);
-    box-shadow: -12px 0 32px rgba(17, 26, 21, 0.12);
+    align-items: stretch;
+  }
+
+  /* The shadow dims the page; the old ::before veil also covered the menu itself. */
+  .site .header .nav-menu.active {
+    box-shadow: 0 0 0 100vmax rgba(17, 26, 21, 0.4);
   }
 
   .site .header .nav-menu li {
@@ -365,7 +333,7 @@
   }
 
   .site .header .nav-menu.active::before {
-    background: rgba(17, 26, 21, 0.4);
+    content: none;
   }
 
   .site .header .mobile-search-wrapper {
@@ -394,6 +362,10 @@
   .site .header .accordion-all-link {
     color: var(--site-ink-2) !important;
     border-bottom: 1px solid var(--site-line);
+  }
+
+  .site .header .accordion-all-link {
+    justify-content: flex-start;
   }
 
   .site .header .accordion-cat-link.router-link-active {

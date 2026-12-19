@@ -226,6 +226,8 @@
                   ></textarea>
                 </div>
 
+                <FormConsent v-model="form.consent" :error="v.consent" />
+
                 <div class="cart-form__actions">
                   <button type="submit" class="btn btn-primary" :disabled="submitting">
                     <span v-if="submitting">Отправка...</span>
@@ -245,6 +247,7 @@
 </template>
 
 <script setup lang="ts">
+import FormConsent from "@/components/FormConsent.vue";
 import { describeSubmitError } from "@/utils/apiError";
 import { itemWord, rejectedCartLines } from "@/utils/cartOrder";
 import { ref, reactive } from "vue";
@@ -268,16 +271,19 @@ const form = reactive({
   customer_email: "",
   telegram: "",
   comment: "",
+  consent: false,
 });
 
 const v = reactive({
   customer_name: "",
   customer_phone: "",
+  consent: "",
 });
 
 const validateForm = () => {
   v.customer_name = "";
   v.customer_phone = "";
+  v.consent = "";
   let ok = true;
   if (!form.customer_name.trim()) {
     v.customer_name = "Введите ваше имя";
@@ -285,6 +291,10 @@ const validateForm = () => {
   }
   if (!form.customer_phone.trim()) {
     v.customer_phone = "Введите номер телефона";
+    ok = false;
+  }
+  if (!form.consent) {
+    v.consent = "Отметьте согласие, без него заявку отправить нельзя";
     ok = false;
   }
   return ok;
@@ -306,6 +316,7 @@ const submitOrder = async () => {
           : "@" + form.telegram.trim()
         : "",
       comment: form.comment.trim(),
+      consent: form.consent,
       items: cart.items.map((it: CartItem) => ({
         product: it.product.id,
         product_name: it.product.name,

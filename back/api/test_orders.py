@@ -56,6 +56,7 @@ class OrderPricingTest(TestCase):
             "customer_telegram": "",
             "comment": "",
             "items": items,
+            "consent": True,
             **extra,
         }
         return self.api.post(ORDERS_URL, data, format="json")

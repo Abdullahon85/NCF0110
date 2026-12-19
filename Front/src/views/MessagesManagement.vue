@@ -115,6 +115,12 @@
             <label>Дата:</label>
             <span>{{ viewingItem ? formatDateTime(viewingItem.created_at) : "" }}</span>
           </div>
+          <div class="message-field">
+            <label>Согласие:</label>
+            <span>{{
+              viewingItem?.consent_at ? formatDateTime(viewingItem.consent_at) : "нет отметки"
+            }}</span>
+          </div>
           <div class="message-field full">
             <label>Сообщение:</label>
             <p class="message-text">{{ viewingItem?.message }}</p>
@@ -168,6 +174,7 @@ interface Message {
   phone: string;
   message: string;
   created_at: string;
+  consent_at: string | null;
   is_processed: boolean;
 }
 

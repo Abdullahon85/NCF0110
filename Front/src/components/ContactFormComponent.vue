@@ -22,6 +22,8 @@
       ></textarea>
     </div>
 
+    <FormConsent v-model="consent" />
+
     <div v-if="successMessage" class="alert alert-success">
       {{ successMessage }}
     </div>
@@ -39,9 +41,12 @@
 <script setup lang="ts">
 import { ref, reactive } from "vue";
 import { contactAPI } from "@/api";
+import FormConsent from "@/components/FormConsent.vue";
+import { describeSubmitError } from "@/utils/apiError";
 import { contactPrefill } from "@/utils/contactPrefill";
 import type { ContactMessage } from "@/types";
 
+const consent = ref(false);
 const formData = reactive<ContactMessage>({
   name: "",
   email: "",
@@ -59,7 +64,7 @@ const handleSubmit = async () => {
   errorMessage.value = "";
 
   try {
-    await contactAPI.sendMessage(formData);
+    await contactAPI.sendMessage({ ...formData, consent: consent.value });
     successMessage.value = "Ваше сообщение успешно отправлено!";
     // the request list came via history.state — drop it so a reload does not refill the form
     history.replaceState({ ...history.state, message: undefined }, "");
@@ -68,8 +73,12 @@ const handleSubmit = async () => {
     formData.name = "";
     formData.email = "";
     formData.message = "";
+    consent.value = false;
   } catch (error) {
-    errorMessage.value = "Произошла ошибка при отправке сообщения. Попробуйте позже.";
+    errorMessage.value = describeSubmitError(
+      error,
+      "Произошла ошибка при отправке сообщения. Попробуйте позже.",
+    );
   } finally {
     loading.value = false;
   }

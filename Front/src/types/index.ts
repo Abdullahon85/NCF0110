@@ -108,6 +108,9 @@ export interface AboutContent {
 }
 
 export interface ContactInfo {
+  company_name?: string;
+  tax_id?: string;
+  legal_address?: string;
   phone: string;
   email: string;
   address: string;

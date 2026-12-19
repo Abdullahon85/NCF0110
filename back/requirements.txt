@@ -2,10 +2,10 @@ asgiref==3.12.1
 django-cors-headers==4.6.0
 Django==5.2.17
 djangorestframework-simplejwt==5.5.1
-djangorestframework==3.17.2
+djangorestframework==3.18.3
 gunicorn==23.0.0
 packaging==25.0
-pillow==12.3.0
+pillow==13.0.0
 pyjwt==2.15.1
 sqlparse==0.6.0
 typing_extensions==4.15.0

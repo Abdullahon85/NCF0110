@@ -2,9 +2,15 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
-        <div class="footer-section">
+        <div v-if="contactInfo?.company_name" class="footer-section">
           <h3>О компании</h3>
-          <p>Краткое описание компании и её деятельности.</p>
+          <p>
+            {{ contactInfo.company_name }}
+            <template v-if="contactInfo.tax_id"><br />ИНН {{ contactInfo.tax_id }}</template>
+            <template v-if="contactInfo.legal_address"
+              ><br />Юридический адрес: {{ contactInfo.legal_address }}</template
+            >
+          </p>
         </div>
 
         <div class="footer-section">

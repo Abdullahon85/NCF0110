@@ -116,7 +116,7 @@ export const contactAPI = {
   getInfo: () => {
     return api.get<ContactInfo>("/contact/");
   },
-  sendMessage: (data: ContactMessage) => {
+  sendMessage: (data: ContactMessage & { consent: boolean }) => {
     return api.post("/contact/message/", data);
   },
 };
@@ -130,8 +130,10 @@ export const reviewsAPI = {
     api.get<PaginatedResponse<Review>>(`/products/${productSlug}/reviews/`, {
       params,
     }),
-  create: (productSlug: string, payload: { author_name: string; rating: number; text: string }) =>
-    api.post<Review>(`/products/${productSlug}/reviews/`, payload),
+  create: (
+    productSlug: string,
+    payload: { author_name: string; rating: number; text: string; consent: boolean },
+  ) => api.post<Review>(`/products/${productSlug}/reviews/`, payload),
 };
 
 export const questionsAPI = {
@@ -139,7 +141,7 @@ export const questionsAPI = {
     api.get<PaginatedResponse<ProductQuestion>>(`/products/${productSlug}/questions/`, {
       params,
     }),
-  create: (productSlug: string, payload: { author_name: string; text: string }) =>
+  create: (productSlug: string, payload: { author_name: string; text: string; consent: boolean }) =>
     api.post<ProductQuestion>(`/products/${productSlug}/questions/`, payload),
 };
 
