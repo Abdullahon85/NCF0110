@@ -15,6 +15,7 @@
   --site-brand-tint: #e4ede7;
   --site-signal: #f2b705;
   --site-danger: #b42318;
+  --site-danger-tint: #fbecea;
   --site-radius-card: 10px;
   --site-radius-ctl: 8px;
   --site-max: 1240px;
@@ -40,6 +41,14 @@
   --light-warm: #f3f5f2;
   --success: #1d7a4a;
   --error: #b42318;
+  --error-light: #fbecea;
+  --error-dark: #8f1c13;
+  --success-light: #e4ede7;
+  --success-dark: #143426;
+  --warning: #7a5c00;
+  --warning-light: #fdf6dc;
+  --info: #1b4332;
+  --info-light: #e4ede7;
   --gray-50: #f7f8f6;
   --gray-100: #eef1ee;
   --gray-200: #dde2de;

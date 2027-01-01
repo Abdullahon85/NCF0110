@@ -1,4 +1,5 @@
 import os
+import tempfile
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -16,6 +17,7 @@ from config.env import (
     media_root,
     media_url,
     resolve_secret_key,
+    trusted_proxy_count,
 )
 
 
@@ -41,6 +43,27 @@ class EnvHelpersTest(SimpleTestCase):
     def test_secret_key_required_in_production(self):
         with self.assertRaises(ImproperlyConfigured):
             resolve_secret_key({}, debug=False)
+
+    def test_trusted_proxy_count(self):
+        self.assertEqual(trusted_proxy_count({}), 1)
+        self.assertEqual(trusted_proxy_count({"TRUSTED_PROXY_COUNT": " 0 "}), 0)
+        self.assertEqual(trusted_proxy_count({"TRUSTED_PROXY_COUNT": "Auto"}), "auto")
+        with self.assertRaises(ImproperlyConfigured):
+            trusted_proxy_count({"TRUSTED_PROXY_COUNT": "yes"})
+
+    def test_secret_key_from_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "secret_key")
+            environ = {"SECRET_KEY_FILE": str(path)}
+            with self.assertRaises(ImproperlyConfigured):
+                resolve_secret_key(environ, debug=False)
+            path.write_text("f" * 60 + "\n")
+            self.assertEqual(resolve_secret_key(environ, debug=False), "f" * 60)
+            environ["SECRET_KEY"] = "e" * 60
+            self.assertEqual(resolve_secret_key(environ, debug=False), "e" * 60)
+            path.write_text("short")
+            with self.assertRaises(ImproperlyConfigured):
+                resolve_secret_key({"SECRET_KEY_FILE": str(path)}, debug=False)
 
     def test_dev_fallback_key_is_random_not_committed(self):
         # A fallback committed to the repo would be forgeable like the leaked key.

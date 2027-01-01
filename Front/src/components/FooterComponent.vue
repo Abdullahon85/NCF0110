@@ -35,18 +35,14 @@
 
         <div class="footer-section">
           <h3>Контакты</h3>
-          <p v-if="contactInfo">
-            {{ contactInfo.phone }}<br />
-            {{ contactInfo.email }}<br />
-            {{ contactInfo.address }}
-          </p>
+          <p v-for="line in contactLines" :key="line">{{ line }}</p>
           <div v-if="contactInfo?.working_hours" class="footer-working-hours">
             <span class="footer-hours-label">Обработка заявок:</span>
             <span class="footer-hours-value">{{ contactInfo.working_hours }}</span>
             <span class="footer-hours-tz">(по ташкентскому времени, UTC+5)</span>
           </div>
         </div>
-        <div class="social__media__section">
+        <div v-if="hasSocial" class="social__media__section">
           <h2 class="social__media">Социальные сети</h2>
           <div class="svg__media">
             <a
@@ -123,6 +119,15 @@ pagesAPI
   .list()
   .then((r) => (pages.value = r.data))
   .catch(() => (pages.value = []));
+// Only what is filled in the admin panel: no empty lines and no empty column.
+const contactLines = computed(() => {
+  const c = contactInfo.value;
+  return c ? [c.phone, c.email, c.address].filter(Boolean) : [];
+});
+const hasSocial = computed(() => {
+  const c = contactInfo.value;
+  return Boolean(c?.instagram || c?.telegram || c?.whatsapp || c?.facebook);
+});
 const currentYear = computed(() => new Date().getFullYear());
 
 onMounted(async () => {

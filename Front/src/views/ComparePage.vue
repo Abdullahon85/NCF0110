@@ -363,6 +363,7 @@ import type { Product, Category } from "@/types";
 import { useCompareStore, MAX_COMPARE_ITEMS } from "@/stores/useCompareStore";
 import { useCartStore } from "@/stores/useCartStore";
 import { productsAPI, getImageUrl } from "@/api";
+import { formatSum } from "@/utils/productView";
 
 const compareStore = useCompareStore();
 const cartStore = useCartStore();
@@ -385,15 +386,7 @@ const getImg = (product: Product): string | null => {
   return getImageUrl(imgPath);
 };
 
-const formatPrice = (price: number | null) =>
-  price
-    ? new Intl.NumberFormat("ru-RU", {
-        style: "currency",
-        currency: "UZS",
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-      }).format(price)
-    : "По запросу";
+const formatPrice = (price: number | null) => (price ? formatSum(price) : "По запросу");
 
 const getCategoryName = (product: Product): string => {
   if (product.category && typeof product.category === "object") {

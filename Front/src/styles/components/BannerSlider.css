@@ -92,7 +92,7 @@
 }
 
 .slide-link:hover {
-  background: var(--primary-hover, #2563eb);
+  background: var(--primary-hover, var(--site-brand, #2563eb));
   transform: translateX(4px);
 }
 

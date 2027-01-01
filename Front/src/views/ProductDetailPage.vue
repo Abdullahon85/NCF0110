@@ -293,23 +293,6 @@
 
             <!-- Info items -->
             <div class="pd-info-items">
-              <div class="pd-info-item" :class="product.is_available ? 'available' : 'unavailable'">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path v-if="product.is_available" d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline v-if="product.is_available" points="22 4 12 14.01 9 11.01" />
-                  <circle v-if="!product.is_available" cx="12" cy="12" r="10" />
-                  <line v-if="!product.is_available" x1="15" y1="9" x2="9" y2="15" />
-                  <line v-if="!product.is_available" x1="9" y1="9" x2="15" y2="15" />
-                </svg>
-                <span>{{ stock.text }}</span>
-              </div>
               <div class="pd-info-item">
                 <svg
                   width="18"
@@ -482,8 +465,8 @@
                     width="20"
                     height="20"
                     viewBox="0 0 24 24"
-                    :fill="s <= Math.round(avgRating) ? '#f59e0b' : 'none'"
-                    :stroke="s <= Math.round(avgRating) ? '#f59e0b' : '#d1d5db'"
+                    :fill="s <= Math.round(avgRating) ? '#f2b705' : 'none'"
+                    :stroke="s <= Math.round(avgRating) ? '#f2b705' : '#b9c2bc'"
                     stroke-width="2"
                   >
                     <polygon
@@ -546,8 +529,8 @@
                       width="24"
                       height="24"
                       viewBox="0 0 24 24"
-                      :fill="s <= reviewForm.rating ? '#f59e0b' : 'none'"
-                      :stroke="s <= reviewForm.rating ? '#f59e0b' : '#d1d5db'"
+                      :fill="s <= reviewForm.rating ? '#f2b705' : 'none'"
+                      :stroke="s <= reviewForm.rating ? '#f2b705' : '#b9c2bc'"
                       stroke-width="2"
                     >
                       <polygon
@@ -596,8 +579,8 @@
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
-                      :fill="s <= review.rating ? '#f59e0b' : 'none'"
-                      :stroke="s <= review.rating ? '#f59e0b' : '#d1d5db'"
+                      :fill="s <= review.rating ? '#f2b705' : 'none'"
+                      :stroke="s <= review.rating ? '#f2b705' : '#b9c2bc'"
                       stroke-width="2"
                     >
                       <polygon

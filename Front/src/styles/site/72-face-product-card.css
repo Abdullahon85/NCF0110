@@ -267,10 +267,6 @@
   color: #fff;
 }
 
-.site .product-card .pc-status.is-sale {
-  background: var(--site-danger);
-}
-
 /* Stock line and prices */
 .site .product-card .pc-stock {
   display: inline-flex;

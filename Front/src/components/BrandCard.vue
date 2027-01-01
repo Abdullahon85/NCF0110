@@ -16,7 +16,7 @@
       </div>
 
       <!-- Product count badge -->
-      <span class="bc-badge">{{ brand.products_count }} тов.</span>
+      <span v-if="brand.products_count" class="bc-badge">{{ brand.products_count }} тов.</span>
     </div>
 
     <!-- Info area -->

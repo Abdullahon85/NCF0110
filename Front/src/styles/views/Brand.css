@@ -2,7 +2,7 @@
 /* ── Page base ── */
 .brand-page {
   min-height: 100vh;
-  background: #f4f6f8;
+  background: var(--site-paper, #f4f6f8);
 }
 
 /* ── Loading ── */
@@ -13,12 +13,12 @@
   justify-content: center;
   min-height: 60vh;
   gap: 16px;
-  color: #6b7280;
+  color: var(--site-muted, #6b7280);
 }
 .brand-loading-spinner {
   width: 44px;
   height: 44px;
-  border: 3px solid #e5e7eb;
+  border: 3px solid var(--site-line, #e5e7eb);
   border-top-color: #1b4332;
   border-radius: 50%;
   animation: bspin 0.8s linear infinite;
@@ -37,7 +37,7 @@
   justify-content: center;
   min-height: 60vh;
   gap: 16px;
-  color: #6b7280;
+  color: var(--site-muted, #6b7280);
   text-align: center;
   padding: 40px 20px;
 }
@@ -166,21 +166,21 @@
 }
 .products-topbar-count {
   font-size: 14px;
-  color: #4b5563;
+  color: var(--site-ink-2, #4b5563);
   font-weight: 500;
 }
 .sort-select-inline {
   padding: 8px 12px;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--site-line, #e5e7eb);
   border-radius: 10px;
   font-size: 13px;
-  color: #374151;
-  background: #f9fafb;
+  color: var(--site-ink-2, #374151);
+  background: var(--site-paper, #f9fafb);
   cursor: pointer;
 }
 .sort-select-inline:focus {
   outline: none;
-  border-color: #40916c;
+  border-color: var(--site-brand-hover, #40916c);
 }
 
 /* ── Skeleton ── */
@@ -191,7 +191,12 @@
 }
 .skeleton-card {
   height: 280px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background: linear-gradient(
+    90deg,
+    var(--site-paper, #f0f0f0) 25%,
+    var(--site-line) 50%,
+    var(--site-paper, #f0f0f0) 75%
+  );
   background-size: 200% 100%;
   border-radius: 16px;
   animation: shimmer 1.4s infinite;
@@ -212,7 +217,7 @@
   text-align: center;
   background: white;
   border-radius: 16px;
-  color: #9ca3af;
+  color: var(--site-muted, #9ca3af);
 }
 .brand-empty p {
   font-size: 15px;
@@ -226,11 +231,11 @@
   align-items: center;
   padding: 3px 10px;
   border: none;
-  background: #fef3c7;
+  background: var(--warning-light);
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
-  color: #92400e;
+  color: var(--warning);
   cursor: pointer;
   text-transform: none;
   letter-spacing: 0;
@@ -238,7 +243,7 @@
   flex-shrink: 0;
 }
 .panel-reset-btn:hover {
-  background: #fde68a;
+  background: var(--site-signal);
 }
 
 /* ── Filter badge on mobile trigger ── */
@@ -262,7 +267,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #40916c;
+  background: var(--site-brand-hover, #40916c);
   margin-left: 6px;
   vertical-align: middle;
   animation: blink 0.8s ease-in-out infinite;
@@ -290,7 +295,7 @@
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0.6px;
-  color: #9ca3af;
+  color: var(--site-muted, #9ca3af);
   margin-bottom: 2px;
   padding: 0 4px;
 }

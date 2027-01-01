@@ -135,6 +135,26 @@ class ThrottleScopeTest(TestCase):
             LoginRateThrottle().get_ident(self._request("6.6.6.6, 203.0.113.7")), "203.0.113.7"
         )
 
+    @override_settings(TRUSTED_PROXY_COUNT="auto")
+    def test_auto_trusts_the_header_only_from_a_private_address(self):
+        from django.test import RequestFactory
+        from rest_framework.request import Request
+
+        from api.throttles import LoginRateThrottle
+
+        def ident(remote, **headers):
+            request = RequestFactory().get("/", REMOTE_ADDR=remote, **headers)
+            return LoginRateThrottle().get_ident(Request(request))
+
+        xff = {"HTTP_X_FORWARDED_FOR": "6.6.6.6, 203.0.113.7"}
+        # Proxy on the server, in Docker or in the local network: the address it added.
+        for proxy in ("127.0.0.1", "172.17.0.1", "192.168.1.5", "10.0.0.1", "::1"):
+            self.assertEqual(ident(proxy, **xff), "203.0.113.7")
+        # A visitor who came directly to the port cannot choose an address.
+        self.assertEqual(ident("8.8.8.8", **xff), "8.8.8.8")
+        self.assertEqual(ident("172.17.0.1"), "172.17.0.1")
+        self.assertEqual(ident("", **xff), "")
+
     @override_settings(TRUSTED_PROXY_COUNT=0)
     def test_login_throttle_without_proxy_uses_remote_addr(self):
         from api.throttles import LoginRateThrottle

@@ -297,7 +297,7 @@
 .accordion-cat-link:hover,
 .accordion-all-link.router-link-active,
 .accordion-cat-link.router-link-active {
-  background: rgba(212, 165, 116, 0.12) !important;
+  background: color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 12%, transparent) !important;
   color: var(--accent) !important;
   padding-left: 22px !important;
 }

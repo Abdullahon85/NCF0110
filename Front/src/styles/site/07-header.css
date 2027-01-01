@@ -30,7 +30,7 @@
     backdrop-filter: blur(28px);
     -webkit-backdrop-filter: blur(28px);
     border-radius: var(--radius-xl);
-    border: 1px solid rgba(212, 165, 116, 0.22);
+    border: 1px solid color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 22%, transparent);
     box-shadow:
       0 8px 40px rgba(0, 0, 0, 0.55),
       0 2px 8px rgba(0, 0, 0, 0.4),
@@ -115,7 +115,7 @@
   padding: var(--space-3) var(--space-5);
   padding-right: 48px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(212, 165, 116, 0.2);
+  border: 1px solid color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 20%, transparent);
   border-radius: var(--radius-full);
   color: var(--white);
   font-size: var(--text-sm);
@@ -130,7 +130,7 @@
   outline: none;
   background: rgba(255, 255, 255, 0.12);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 10%, transparent);
 }
 
 .search-btn {
@@ -151,7 +151,7 @@
 
 .search-btn:hover:not(:disabled) {
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 30%, transparent);
 }
 
 .search-btn:active:not(:disabled) {
@@ -182,7 +182,7 @@
 
 .logo:hover span {
   filter: brightness(1.15);
-  text-shadow: 0 0 30px rgba(212, 165, 116, 0.3);
+  text-shadow: 0 0 30px color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 30%, transparent);
 }
 
 /* Navigation Menu */

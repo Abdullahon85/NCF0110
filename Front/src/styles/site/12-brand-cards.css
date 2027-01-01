@@ -17,7 +17,7 @@
 .brand-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-hover);
-  border-color: rgba(212, 165, 116, 0.2);
+  border-color: color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 20%, transparent);
 }
 
 .brand-image {

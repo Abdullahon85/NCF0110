@@ -2,9 +2,9 @@
 /* ── Card shell ── */
 .bc-card {
   background: var(--white);
-  border-radius: 20px;
+  border-radius: var(--site-radius-card);
   border: 1px solid var(--gray-100);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0 0 1px var(--site-line);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -16,9 +16,7 @@
 }
 
 .bc-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 32px rgba(27, 67, 50, 0.13);
-  border-color: rgba(27, 67, 50, 0.25);
+  box-shadow: 0 0 0 1px var(--site-line-strong);
 }
 
 /* ── Logo area ── */
@@ -132,7 +130,7 @@
 .bc-desc {
   margin: 0;
   font-size: 12.5px;
-  color: var(--gray-500);
+  color: var(--site-muted);
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -142,7 +140,7 @@
 }
 
 .bc-desc--empty {
-  color: var(--gray-400);
+  color: var(--site-muted);
   font-style: italic;
 }
 

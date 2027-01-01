@@ -25,6 +25,7 @@ from config.env import (
     media_root,
     media_url,
     resolve_secret_key,
+    trusted_proxy_count,
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -177,8 +178,11 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.UserRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
-        "anon": "1000/hour" if DEBUG else "500/hour",  # Строже в production
-        "user": "5000/hour" if DEBUG else "2000/hour",
+        # Per minute, not per hour: one page makes about 10 requests, and a whole office, a mobile
+        # operator or Docker itself can show many visitors under one IP. With "500/hour" the site
+        # stopped working for all of them for the rest of the hour.
+        "anon": "600/min",
+        "user": "600/min",
         "login": "5/hour",  # Защита от брутфорса
     },
     "EXCEPTION_HANDLER": "rest_framework.views.exception_handler",
@@ -189,7 +193,7 @@ REST_FRAMEWORK = {
 # throttles, so a client-supplied X-Forwarded-For cannot dodge them. Catalog
 # reads (default anon/user throttles) do not use it. A wrong value merges all
 # visitors into one bucket for those limits: verify it after every infra change.
-TRUSTED_PROXY_COUNT = int(os.environ.get("TRUSTED_PROXY_COUNT", "1"))
+TRUSTED_PROXY_COUNT = trusted_proxy_count(os.environ)
 
 # Shared by all gunicorn workers on the instance, so throttle counters are not
 # per-process (LocMemCache) and survive worker restarts. No migrations needed.

@@ -3,7 +3,7 @@
    =========================================== */
 .product-detail-page {
   padding: var(--space-8) 0;
-  background: linear-gradient(180deg, #f8f9fa 0%, var(--white) 100%);
+  background: linear-gradient(180deg, var(--site-paper, #f8f9fa) 0%, var(--white) 100%);
   min-height: 100vh;
 }
 
@@ -232,7 +232,7 @@
 }
 
 .copy-btn.copied {
-  background: #10b981;
+  background: var(--site-brand, #10b981);
   color: white;
   transform: scale(1.1);
 }
@@ -284,7 +284,11 @@
 /* Price Section */
 .price-section {
   padding: var(--space-6);
-  background: linear-gradient(135deg, var(--primary-light) 0%, rgba(212, 165, 116, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-light) 0%,
+    color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 10%, transparent) 100%
+  );
   border-radius: var(--radius-xl);
   border: 1px solid var(--primary-light);
 }
@@ -582,7 +586,7 @@
 }
 
 .copy-btn.copied {
-  background: #10b981;
+  background: var(--site-brand, #10b981);
   color: white;
   transform: scale(1.1);
 }

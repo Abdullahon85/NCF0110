@@ -43,7 +43,12 @@ def env_list(name: str, default: list[str], environ: Mapping[str, str] = os.envi
 
 
 def resolve_secret_key(environ: Mapping[str, str], debug: bool) -> str:
+    """SECRET_KEY, or else the contents of SECRET_KEY_FILE (in Docker the container
+    generates /data/secret_key on the first start and keeps it on the volume)."""
     key = environ.get("SECRET_KEY", "")
+    key_file = environ.get("SECRET_KEY_FILE", "").strip()
+    if not key and key_file and Path(key_file).is_file():
+        key = Path(key_file).read_text(encoding="utf-8").strip()
     if key in LEAKED_SECRET_KEYS:
         raise ImproperlyConfigured(
             "SECRET_KEY is a leaked key from the repository; generate a new one."
@@ -75,7 +80,7 @@ def build_allowed_hosts(environ: Mapping[str, str], debug: bool) -> list[str]:
         raise ImproperlyConfigured("ALLOWED_HOSTS must list real host names; '*' is not allowed.")
     if not hosts:
         raise ImproperlyConfigured(
-            "ALLOWED_HOSTS is required when DEBUG is off (e.g. ALLOWED_HOSTS=shop.uz,api.shop.uz)."
+            "ALLOWED_HOSTS is required when DEBUG is off (e.g. ALLOWED_HOSTS=shop.uz,www.shop.uz)."
         )
     return list(dict.fromkeys(hosts))
 
@@ -95,6 +100,20 @@ def build_cors_origins(environ: Mapping[str, str], debug: bool) -> list[str]:
     if debug:
         origins += DEV_CORS_ORIGINS
     return list(dict.fromkeys(origins))
+
+
+def trusted_proxy_count(environ: Mapping[str, str]) -> int | str:
+    """How many proxies in front append to X-Forwarded-For, or "auto" (Docker image default):
+    the header is believed only when the connection comes from a private address."""
+    value = environ.get("TRUSTED_PROXY_COUNT", "").strip().lower() or "1"
+    if value == "auto":
+        return value
+    try:
+        return int(value)
+    except ValueError:
+        raise ImproperlyConfigured(
+            f"TRUSTED_PROXY_COUNT must be a number or 'auto', got {value!r}"
+        ) from None
 
 
 def database_config(environ: Mapping[str, str], base_dir: Path) -> dict:

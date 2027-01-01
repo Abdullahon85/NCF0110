@@ -35,7 +35,7 @@
     gap: 2px;
     flex: 1;
     height: 100%;
-    color: var(--gray-400);
+    color: var(--site-muted);
     text-decoration: none;
     transition: color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
@@ -63,7 +63,7 @@
   }
 
   .bottom-nav-label {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1;
   }
@@ -76,14 +76,13 @@
     height: 17px;
     padding: 0 4px;
     border-radius: 99px;
-    background: var(--error);
-    color: var(--white);
-    font-size: 10px;
+    background: var(--site-signal);
+    color: var(--site-ink);
+    font-size: 11px;
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
-    box-shadow: 0 1px 3px rgba(239, 68, 68, 0.3);
   }
 }

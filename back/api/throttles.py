@@ -1,16 +1,29 @@
 # api/throttles.py
+from ipaddress import ip_address
+
 from django.conf import settings
 from django.core.cache import caches
 from rest_framework.permissions import SAFE_METHODS
 from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle, UserRateThrottle
 
 
+def is_private(address):
+    try:
+        return ip_address(address).is_private
+    except ValueError:
+        return False
+
+
 class RealClientIPMixin:
     """Identify the client by the address appended by the nearest trusted proxy
-    (right end of X-Forwarded-For); anything to the left is client-supplied."""
+    (right end of X-Forwarded-For); anything to the left is client-supplied.
+    TRUSTED_PROXY_COUNT="auto": one proxy if the connection comes from a private
+    address (proxy on the server, in Docker, in the local network), otherwise none."""
 
     def get_ident(self, request):
         num_proxies = settings.TRUSTED_PROXY_COUNT
+        if num_proxies == "auto":
+            num_proxies = 1 if is_private(request.META.get("REMOTE_ADDR")) else 0
         xff = request.META.get("HTTP_X_FORWARDED_FOR")
         if num_proxies <= 0 or not xff:
             return request.META.get("REMOTE_ADDR")

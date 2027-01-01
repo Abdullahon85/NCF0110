@@ -249,6 +249,7 @@
 <script setup lang="ts">
 import FormConsent from "@/components/FormConsent.vue";
 import { describeSubmitError } from "@/utils/apiError";
+import { formatSum as formatPrice } from "@/utils/productView";
 import { itemWord, rejectedCartLines } from "@/utils/cartOrder";
 import { ref, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -371,14 +372,6 @@ const decQty = (item: CartItem) => {
 const goToProduct = (slug: string) => {
   router.push({ name: "ProductDetail", params: { slug } });
 };
-
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat("ru-RU", {
-    style: "currency",
-    currency: "UZS",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
 </script>
 
 <!-- Styles in styles/site/ -->

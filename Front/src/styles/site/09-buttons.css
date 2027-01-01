@@ -55,7 +55,7 @@
 .btn-accent {
   background: var(--accent-gradient);
   color: var(--dark);
-  box-shadow: 0 4px 14px rgba(212, 165, 116, 0.25);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 25%, transparent);
 }
 
 .btn-accent:hover {
@@ -107,12 +107,12 @@
 .btn-danger {
   background: linear-gradient(135deg, var(--error) 0%, var(--error-dark) 100%);
   color: var(--white);
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--site-danger, rgb(220, 38, 38)) 25%, transparent);
 }
 
 .btn-danger:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--site-danger, rgb(220, 38, 38)) 35%, transparent);
 }
 
 /* Button Sizes */

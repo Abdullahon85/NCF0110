@@ -15,14 +15,14 @@
 .alert-success {
   background: var(--success-light);
   color: var(--success-dark);
-  border-color: rgba(5, 150, 105, 0.2);
+  border-color: color-mix(in srgb, var(--site-brand, rgb(5, 150, 105)) 20%, transparent);
 }
 
 .alert-error,
 .error-msg {
   background: var(--error-light);
   color: var(--error);
-  border-color: rgba(220, 38, 38, 0.2);
+  border-color: color-mix(in srgb, var(--site-danger, rgb(220, 38, 38)) 20%, transparent);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
   font-size: var(--text-sm);
@@ -47,7 +47,7 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-4);
-  border: 1px solid rgba(5, 150, 105, 0.2);
+  border: 1px solid color-mix(in srgb, var(--site-brand, rgb(5, 150, 105)) 20%, transparent);
 }
 
 .message {
@@ -59,13 +59,13 @@
 
 .message.success {
   background: var(--success-light);
-  border: 1px solid rgba(5, 150, 105, 0.2);
+  border: 1px solid color-mix(in srgb, var(--site-brand, rgb(5, 150, 105)) 20%, transparent);
   color: var(--success-dark);
 }
 
 .message.error {
   background: var(--error-light);
-  border: 1px solid rgba(220, 38, 38, 0.2);
+  border: 1px solid color-mix(in srgb, var(--site-danger, rgb(220, 38, 38)) 20%, transparent);
   color: var(--error);
 }
 

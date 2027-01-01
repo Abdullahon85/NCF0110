@@ -1,0 +1,215 @@
+/* One look for every public page: the same surface, gutter and accent everywhere.
+   Colours come from theme.css only:
+     green  = brand and main actions      yellow = discount and counters
+     red    = errors only                 greys  = everything else */
+
+/* Surfaces: a 1px border instead of each page's own shadow and radius */
+.site :is(.about-content, .cart-item, .cart-summary, .cart-form) {
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius-card);
+  box-shadow: none;
+}
+
+/* The form already stands on a white card: no second card inside it */
+.site .contact-form-section .contact-form {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Fields */
+.site .form-group :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  border: 1px solid var(--site-line-strong);
+  border-radius: var(--site-radius-ctl);
+  background: var(--site-surface);
+  color: var(--site-ink);
+}
+
+.site .form-group :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus {
+  border-color: var(--site-brand);
+  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+}
+
+/* Contacts: line icons instead of emoji, which look different on every phone */
+.site .contact-item .icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--site-radius-ctl);
+  background: var(--site-brand-tint);
+  color: var(--site-brand);
+}
+
+.site .contact-item .icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* About */
+.site .about-content h1 {
+  text-align: left;
+}
+
+/* Readable secondary text (contrast at least 4.5:1) */
+.site :is(.tab-button, .page-count, .cart-clear-btn) {
+  color: var(--site-muted);
+}
+
+.site :is(.tab-button.active) {
+  color: var(--site-brand);
+}
+
+.site .image-placeholder {
+  color: var(--site-muted);
+}
+
+.site :is(.separator, .breadcrumb-separator) {
+  color: var(--site-muted);
+}
+
+.site .not-found-page .content h1 {
+  color: var(--site-brand);
+}
+
+.site .scroll-to-top svg {
+  animation: none;
+}
+
+@media (max-width: 1024px) {
+  .site {
+    /* the same side gutter on every page */
+    --container-max: 100%;
+  }
+
+  /* Tablet: the order summary goes under the list, otherwise product names do not fit */
+  .site .cart-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .site .cart-sidebar {
+    position: static;
+  }
+
+  /* Tablet: two cards next to the filters */
+  .site .products-grid:not(.is-list) {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .site .products-grid:not(.is-list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site .product-card .product-brand {
+    opacity: 1;
+  }
+
+  /* The footer itself is behind the bottom bar, not an empty light strip */
+  body:has(.site) {
+    padding-bottom: 0;
+  }
+
+  .site .footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site .footer .footer-content :is(h2, h3) {
+    margin-bottom: 8px;
+    font-size: 15px;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+    opacity: 1;
+  }
+
+  .site .footer .social__media__section {
+    align-items: flex-start;
+  }
+
+  .site .footer .svg__media {
+    justify-content: flex-start;
+  }
+
+  .site .footer .footer-bottom p {
+    font-size: 12px;
+    opacity: 1;
+  }
+
+  /* It covered the "В корзину" button; the bottom bar is enough on a phone */
+  .site .scroll-to-top {
+    display: none;
+  }
+
+  .site .about-content {
+    padding: 16px;
+  }
+
+  .site .contact-item {
+    padding: 8px 0;
+  }
+
+  /* Cart row: name and price, then the stepper on the left and the sum on the right */
+  .site .cart-item {
+    grid-template-columns: 64px auto 1fr;
+    gap: 10px 12px;
+    padding: 12px;
+  }
+
+  .site .cart-item__img {
+    grid-row: 1;
+    width: 64px;
+    height: 64px;
+  }
+
+  .site .cart-item__info {
+    grid-column: 2 / -1;
+    padding-right: 36px;
+  }
+
+  .site .cart-item__name {
+    font-size: 14px;
+  }
+
+  .site .cart-item__qty {
+    grid-column: 1 / 3;
+    justify-self: start;
+  }
+
+  .site .cart-item__line-total {
+    align-self: center;
+    font-size: 16px;
+  }
+
+  .site .cart-item__remove {
+    top: 4px;
+    right: 4px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .site .qty-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Two product cards per row on phones: the whole price must be visible */
+@media (max-width: 640px) {
+  .site .product-card .product-info {
+    padding: 12px;
+  }
+
+  .site .product-card .product-price {
+    font-size: clamp(14px, 4.4vw, 18px);
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .site .product-card .product-price.text-muted {
+    font-size: 13px;
+  }
+}

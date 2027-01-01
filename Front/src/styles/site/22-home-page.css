@@ -112,7 +112,7 @@
 /* Featured Brands Section */
 .featured-brands {
   padding: var(--space-20) 0;
-  background: linear-gradient(180deg, #f8f9fa 0%, var(--white) 100%);
+  background: linear-gradient(180deg, var(--site-paper, #f8f9fa) 0%, var(--white) 100%);
   position: relative;
   overflow: hidden;
 }

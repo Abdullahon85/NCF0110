@@ -113,7 +113,7 @@
     display: flex;
     align-items: center;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(212, 165, 116, 0.25);
+    border: 1px solid color-mix(in srgb, var(--site-brand, rgb(212, 165, 116)) 25%, transparent);
     border-radius: 999px;
     overflow: hidden;
     padding: 0 12px 0 16px;

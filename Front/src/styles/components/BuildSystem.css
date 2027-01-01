@@ -12,7 +12,7 @@
   position: relative;
   border: 1px solid var(--site-line);
   border-radius: var(--site-radius-card);
-  background: #eff1ee;
+  background: var(--site-paper);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
