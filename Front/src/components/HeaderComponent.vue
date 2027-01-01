@@ -2,7 +2,12 @@
   <header ref="headerRef" class="header" :class="{ 'header--scrolled': scrolled }">
     <div class="container">
       <nav class="navbar">
-        <router-link to="/" class="logo" @click="closeMobileMenu">
+        <router-link
+          to="/"
+          class="logo"
+          aria-label="Future Stars, на главную"
+          @click="closeMobileMenu"
+        >
           <img src="/logo.png" alt="" width="70" height="32" class="logo-mark" />
           <span class="logo-name">Future Stars</span>
         </router-link>
@@ -13,10 +18,16 @@
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="Поиск по названию или артикулу..."
+              aria-label="Поиск по названию или артикулу"
+              placeholder="Название или артикул"
               class="search-input"
             />
-            <button type="submit" class="search-btn" :disabled="searchQuery.trim().length < 1">
+            <button
+              type="submit"
+              class="search-btn"
+              aria-label="Найти"
+              :disabled="searchQuery.trim().length < 1"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -119,12 +130,14 @@
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="Поиск по названию или артикулу..."
+                aria-label="Поиск по названию или артикулу"
+                placeholder="Название или артикул"
                 class="mobile-search-input"
               />
               <button
                 type="submit"
                 class="mobile-search-btn"
+                aria-label="Найти"
                 :disabled="searchQuery.trim().length < 1"
               >
                 <svg

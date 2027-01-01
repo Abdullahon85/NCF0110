@@ -52,7 +52,7 @@
               type="button"
               class="bs-piece"
               :data-piece="p.id"
-              :aria-label="`${p.label}: поставить на схему`"
+              :aria-label="`${trayLabel(p.label)}: поставить на схему`"
               @pointerdown="onPointerDown($event, p.id)"
               @click="onPieceClick(p.id)"
             >
@@ -268,7 +268,7 @@ function commit(slotId: string, pieceId: PieceId) {
   justPlaced.value = slotId;
   window.clearTimeout(newTimer);
   newTimer = window.setTimeout(() => (justPlaced.value = null), 400);
-  status.value = `${pieceOf(pieceId).label} — ${slotMap.get(slotId)!.label}. ${totalText()}`;
+  status.value = `${pieceOf(pieceId).label}: ${slotMap.get(slotId)!.label}. ${totalText()}`;
 }
 
 async function remove(slotId: string) {

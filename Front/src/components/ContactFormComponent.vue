@@ -65,7 +65,7 @@ const handleSubmit = async () => {
 
   try {
     await contactAPI.sendMessage({ ...formData, consent: consent.value });
-    successMessage.value = "Ваше сообщение успешно отправлено!";
+    successMessage.value = "Сообщение отправлено. Ответим на вашу почту.";
     // the request list came via history.state — drop it so a reload does not refill the form
     history.replaceState({ ...history.state, message: undefined }, "");
 
@@ -77,7 +77,7 @@ const handleSubmit = async () => {
   } catch (error) {
     errorMessage.value = describeSubmitError(
       error,
-      "Произошла ошибка при отправке сообщения. Попробуйте позже.",
+      "Сообщение не отправилось. Попробуйте ещё раз.",
     );
   } finally {
     loading.value = false;

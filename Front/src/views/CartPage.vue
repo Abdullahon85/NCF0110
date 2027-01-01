@@ -17,7 +17,7 @@
           </svg>
         </div>
         <h2>Заявка принята!</h2>
-        <p>Мы свяжемся с вами в ближайшее время по указанному номеру телефона.</p>
+        <p>Менеджер позвонит по номеру, который вы указали.</p>
         <p v-if="createdOrderId" class="cart-success__order-id">
           Номер заявки: <strong>#{{ createdOrderId }}</strong>
         </p>
@@ -153,9 +153,7 @@
               <span>Сумма</span>
               <span>{{ formatPrice(cart.subtotal) }}</span>
             </div>
-            <div v-else class="cart-summary__note">
-              Часть товаров — по запросу. Менеджер уточнит стоимость.
-            </div>
+            <div v-else class="cart-summary__note">Цену части товаров назовёт менеджер.</div>
 
             <button v-if="!showForm" class="btn btn-primary btn-block" @click="showForm = true">
               Оформить заявку
@@ -222,7 +220,7 @@
                     v-model="form.comment"
                     maxlength="1000"
                     rows="3"
-                    placeholder="Уточнения по заказу..."
+                    placeholder="Например: звоните после 18:00"
                   ></textarea>
                 </div>
 
@@ -347,7 +345,7 @@ const submitOrder = async () => {
     }
     formError.value = describeSubmitError(
       e,
-      "Произошла ошибка при отправке. Попробуйте ещё раз или позвоните нам.",
+      "Заявка не отправилась. Попробуйте ещё раз или позвоните нам.",
     );
   } finally {
     submitting.value = false;

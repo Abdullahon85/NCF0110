@@ -9,7 +9,7 @@
           <span aria-current="page">Каталог</span>
         </nav>
         <h1 class="cat-title">Каталог товаров</h1>
-        <p class="cat-sub">Профессиональное оборудование систем безопасности</p>
+        <p class="cat-sub">Видеонаблюдение, сети и контроль доступа. Цены в сумах.</p>
       </template>
 
       <!-- ══ SEARCH RESULTS (filters like a category page) ══ -->
@@ -131,7 +131,7 @@ const loadCategories = async () => {
     const payload = "results" in response.data ? response.data.results : response.data;
     categories.value = payload;
   } catch (err) {
-    error.value = "Ошибка загрузки каталога";
+    error.value = "Каталог не загрузился. Обновите страницу.";
     console.error(err);
   }
 };

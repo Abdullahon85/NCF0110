@@ -3,9 +3,12 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve
 
-from config.views import spa_index
+from config.views import robots_txt, seo_meta, sitemap_xml, spa_index
 
 urlpatterns = [
+    path("api/seo/", seo_meta),
+    path("sitemap.xml", sitemap_xml),
+    path("robots.txt", robots_txt),
     path("api/", include("api.urls")),
 ]
 

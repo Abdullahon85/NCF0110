@@ -307,20 +307,7 @@
                   <circle cx="5.5" cy="18.5" r="2.5" />
                   <circle cx="18.5" cy="18.5" r="2.5" />
                 </svg>
-                <span>Доставка по Узбекистану</span>
-              </div>
-              <div class="pd-info-item">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                <span>Гарантия качества</span>
+                <span>О доставке договорится менеджер</span>
               </div>
             </div>
           </div>
@@ -389,7 +376,7 @@
               <div v-html="formatContent(product.description)"></div>
             </div>
             <div v-else class="empty-state">
-              <p>Описание отсутствует</p>
+              <p>Описания пока нет</p>
             </div>
           </div>
 
@@ -417,7 +404,7 @@
               </table>
             </div>
             <div v-else class="empty-state">
-              <p>Характеристики отсутствуют</p>
+              <p>Характеристики пока не заполнены</p>
             </div>
           </div>
 
@@ -546,7 +533,7 @@
                   v-model="reviewForm.text"
                   maxlength="2000"
                   rows="4"
-                  placeholder="Напишите ваш отзыв..."
+                  placeholder="Что понравилось, что нет"
                 ></textarea>
               </div>
               <FormConsent v-model="reviewForm.consent" publishes-name />
@@ -601,7 +588,7 @@
               </div>
             </div>
             <div v-else-if="!showReviewForm" class="empty-state">
-              <p>Отзывов пока нет. Будьте первым!</p>
+              <p>Отзывов пока нет</p>
             </div>
           </div>
 
@@ -657,7 +644,7 @@
                   v-model="questionForm.text"
                   maxlength="1000"
                   rows="4"
-                  placeholder="Напишите ваш вопрос..."
+                  placeholder="Например: подходит ли для улицы?"
                 ></textarea>
               </div>
               <FormConsent v-model="questionForm.consent" publishes-name />
@@ -693,7 +680,7 @@
               </div>
             </div>
             <div v-else-if="!showQuestionForm" class="empty-state">
-              <p>Вопросов пока нет. Задайте первый!</p>
+              <p>Вопросов пока нет</p>
             </div>
           </div>
         </div>
@@ -900,7 +887,7 @@ const submitReview = async () => {
     if (res.data.is_published) {
       reviews.value.unshift(res.data);
     } else {
-      reviewNotice.value = "Спасибо! Отзыв появится после проверки модератором.";
+      reviewNotice.value = "Спасибо! Отзыв появится после проверки.";
     }
     reviewForm.value = { author_name: "", rating: 0, text: "", consent: false };
     showReviewForm.value = false;
@@ -918,7 +905,7 @@ const submitQuestion = async () => {
     if (res.data.is_published) {
       questions.value.unshift(res.data);
     } else {
-      questionNotice.value = "Спасибо! Вопрос появится после проверки модератором.";
+      questionNotice.value = "Спасибо! Вопрос появится после проверки.";
     }
     questionForm.value = { author_name: "", text: "", consent: false };
     showQuestionForm.value = false;

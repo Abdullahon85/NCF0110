@@ -1,7 +1,15 @@
 <template>
   <div class="image-gallery">
     <!-- Main Image Display -->
-    <div class="gallery-main" @click="toggleFullscreen">
+    <div
+      class="gallery-main"
+      :role="selectedImageUrl ? 'button' : undefined"
+      :tabindex="selectedImageUrl ? 0 : undefined"
+      :aria-label="selectedImageUrl ? `Увеличить фото: ${alt}` : undefined"
+      @click="toggleFullscreen"
+      @keydown.enter="toggleFullscreen"
+      @keydown.space.prevent="toggleFullscreen"
+    >
       <transition name="fade-scale" mode="out-in">
         <img
           v-if="selectedImageUrl"
@@ -43,7 +51,7 @@
           <line x1="11" y1="8" x2="11" y2="14" />
           <line x1="8" y1="11" x2="14" y2="11" />
         </svg>
-        Нажмите для увеличения
+        Увеличить
       </div>
     </div>
 
@@ -57,7 +65,7 @@
         :aria-label="`Изображение ${index + 1}`"
         @click="selectImage(getImageUrl(image.image))"
       >
-        <img :src="getImageUrl(image.image)" :alt="`${alt} - превью ${index + 1}`" loading="lazy" />
+        <img :src="getImageUrl(image.image)" :alt="`${alt}, фото ${index + 1}`" loading="lazy" />
       </button>
     </div>
 

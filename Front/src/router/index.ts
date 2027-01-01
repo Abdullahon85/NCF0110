@@ -29,6 +29,7 @@ const ProductsManagement = () => import("../views/ProductsManagement.vue");
 
 // Auth store for route guards
 import { useAuthStore } from "../stores/auth";
+import { api } from "@/api";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -230,6 +231,23 @@ router.beforeEach(async (to, _from, next) => {
   }
 
   next();
+});
+
+// The server already put the title of the first page into index.html; ask it for the next ones.
+let titleRequest = 0;
+router.afterEach((to, from) => {
+  if (!from.matched.length || to.path === from.path) return;
+  const request = ++titleRequest;
+  api
+    .get("/seo/", { params: { path: to.path } })
+    .then(({ data }) => {
+      if (request !== titleRequest) return;
+      document.title = data.title;
+      document
+        .querySelector('meta[name="description"]')
+        ?.setAttribute("content", data.description || "");
+    })
+    .catch(() => {});
 });
 
 export default router;

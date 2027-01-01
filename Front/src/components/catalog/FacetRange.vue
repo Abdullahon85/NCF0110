@@ -13,7 +13,7 @@
         :aria-label="`${title}: от`"
         @input="onInput('min', $event)"
       />
-      <span>—</span>
+      <span aria-hidden="true">–</span>
       <input
         type="number"
         :value="high"

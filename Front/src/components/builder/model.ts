@@ -93,7 +93,7 @@ export function hints(p: Placement): string[] {
   if (hasCameras && !placed.has("nvr"))
     out.push("Камерам нужен видеорегистратор: он записывает и хранит видео.");
   if (hasCameras && !placed.has("poe"))
-    out.push("IP-камеры получают питание по сетевому кабелю — добавьте PoE-коммутатор.");
+    out.push("IP-камеры получают питание по сетевому кабелю. Добавьте PoE-коммутатор.");
   if (!placed.has("ups")) out.push("Добавьте ИБП, чтобы система работала при отключении света.");
   return out;
 }
@@ -103,6 +103,6 @@ export function requestText(p: Placement): string {
   if (rows.length === 0) return "";
   return [
     "Здравствуйте! Хочу рассчитать систему:",
-    ...rows.map((r) => `— ${r.label} × ${r.count}`),
+    ...rows.map((r) => `${r.label}: ${r.count} шт`),
   ].join("\n");
 }

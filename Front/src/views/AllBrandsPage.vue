@@ -4,8 +4,8 @@
     <!-- Page hero banner -->
     <div class="brands-hero">
       <div class="brands-hero-content container">
-        <h1 class="brands-hero-title">Все бренды</h1>
-        <p class="brands-hero-sub">Оборудование от ведущих производителей систем безопасности</p>
+        <h1 class="brands-hero-title">Бренды в каталоге</h1>
+        <p class="brands-hero-sub">Выберите производителя и посмотрите его товары</p>
       </div>
     </div>
 
@@ -35,7 +35,11 @@
       <div class="page-layout">
         <aside class="filters-column" :class="{ 'show-mobile': showFilters }">
           <div class="filters-sticky">
-            <button class="mobile-filter-close" @click="showFilters = false">
+            <button
+              class="mobile-filter-close"
+              aria-label="Закрыть фильтры"
+              @click="showFilters = false"
+            >
               <svg
                 width="24"
                 height="24"
@@ -109,7 +113,7 @@
                   class="search-input"
                   @keyup.enter="applyFilters"
                 />
-                <button class="btn-search" @click="applyFilters">
+                <button class="btn-search" aria-label="Найти бренд" @click="applyFilters">
                   <svg
                     width="16"
                     height="16"
@@ -198,7 +202,9 @@
                 </span>
                 <span v-for="cat in filters.categories" :key="cat" class="filter-tag">
                   {{ getCategoryName(cat) }}
-                  <button @click="removeCategory(cat)">×</button>
+                  <button :aria-label="`Убрать фильтр: ${cat}`" @click="removeCategory(cat)">
+                    ×
+                  </button>
                 </span>
                 <span v-if="filters.hasProducts" class="filter-tag">
                   С товарами
@@ -258,7 +264,12 @@
                   <line x1="9" y1="18" x2="15" y2="18" />
                 </svg>
               </label>
-              <select v-model="filters.ordering" class="sort-select" @change="applyFilters">
+              <select
+                v-model="filters.ordering"
+                class="sort-select"
+                aria-label="Сортировка"
+                @change="applyFilters"
+              >
                 <option value="name">По названию (А-Я)</option>
                 <option value="-name">По названию (Я-А)</option>
               </select>
@@ -307,7 +318,7 @@
               </svg>
             </div>
             <h3>Бренды не найдены</h3>
-            <p>Попробуйте изменить параметры фильтрации</p>
+            <p>Измените фильтры или сбросьте их</p>
             <button class="btn-retry" @click="resetFilters">
               <svg
                 width="16"

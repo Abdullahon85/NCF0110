@@ -8,7 +8,9 @@
 
     <div class="page-header">
       <h1 class="page-title">Избранное</h1>
-      <span class="page-count">{{ favStore.items.length }} товар(ов)</span>
+      <span class="page-count"
+        >{{ favStore.items.length }} {{ itemWord(favStore.items.length) }}</span
+      >
     </div>
 
     <div v-if="favStore.items.length === 0" class="empty-state">
@@ -24,7 +26,7 @@
           d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
         />
       </svg>
-      <p>Вы ещё не добавили ни одного товара в избранное</p>
+      <p>В избранном пусто. Нажмите на сердечко в карточке товара.</p>
       <router-link to="/catalog" class="btn primary">Перейти в каталог</router-link>
     </div>
 
@@ -38,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+import { itemWord } from "@/utils/cartOrder";
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
 import ProductGrid from "@/components/ProductGrid.vue";
 

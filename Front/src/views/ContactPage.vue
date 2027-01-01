@@ -93,7 +93,7 @@
 
         <div class="contact-form-section">
           <h2>Напишите нам</h2>
-          <p>Заполните форму ниже, и мы свяжемся с вами в ближайшее время</p>
+          <p>Ответим на почту, которую вы укажете</p>
           <ContactFormComponent />
         </div>
       </div>
@@ -120,8 +120,7 @@ const loadContactInfo = async () => {
     contactInfo.value = response.data;
   } catch (err) {
     console.error("Failed to load contact info:", err);
-    error.value =
-      "Произошла ошибка при загрузке контактной информации. Пожалуйста, попробуйте позже.";
+    error.value = "Контакты не загрузились. Обновите страницу.";
   } finally {
     loadingInfo.value = false;
   }

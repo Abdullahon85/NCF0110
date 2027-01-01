@@ -4,7 +4,7 @@ export function describeSubmitError(error: any, fallback: string): string {
   const data = error?.response?.data;
 
   if (status === 429) {
-    return "Слишком много отправок с вашего адреса. Пожалуйста, попробуйте позже.";
+    return "Слишком много отправок с вашего адреса. Попробуйте позже.";
   }
   if (status === 404) {
     return "Товар не найден. Обновите страницу.";

@@ -5,11 +5,10 @@
       <div class="hp-wrap">
         <div class="hp-hero-text">
           <div class="hp-hero-copy">
-            <h1 class="hp-title">Оборудование для видеонаблюдения и безопасности</h1>
+            <h1 class="hp-title">Камеры видеонаблюдения и оборудование для безопасности</h1>
             <p class="hp-lead">
-              Системы видеонаблюдения, IP-камеры и оборудование безопасности от ведущих мировых
-              брендов. Соберите систему для своего объекта на схеме и отправьте список — поможем с
-              подбором.
+              IP-камеры, видеорегистраторы, PoE-коммутаторы, точки Wi-Fi, контроль доступа и ИБП.
+              Расставьте устройства на схеме и отправьте нам список на расчёт.
             </p>
           </div>
           <div class="hp-hero-actions">
@@ -34,7 +33,9 @@
           <h2 id="hp-cat-title" class="hp-h2">Каталог товаров</h2>
           <router-link to="/catalog" class="hp-more">Весь каталог</router-link>
         </div>
-        <p class="hp-desc">Широкий ассортимент оборудования для любых задач безопасности</p>
+        <p class="hp-desc">
+          Выберите раздел. Внутри есть фильтры по цене, бренду и характеристикам.
+        </p>
 
         <div v-if="loading" class="hp-cat-grid">
           <div v-for="n in 6" :key="n" class="hp-cat-skeleton skeleton"></div>
@@ -92,7 +93,7 @@
 
     <section class="hp-section hp-section--surface" aria-labelledby="hp-feat-title">
       <div class="hp-wrap">
-        <h2 id="hp-feat-title" class="hp-h2">Почему выбирают нас</h2>
+        <h2 id="hp-feat-title" class="hp-h2">Как сделать заказ</h2>
         <ul class="hp-feat-grid">
           <li v-for="feat in features" :key="feat.title" class="hp-feat">
             <span class="hp-feat-icon" aria-hidden="true" v-html="feat.icon"></span>
@@ -106,10 +107,10 @@
     <section v-if="brands.length" class="hp-section" aria-labelledby="hp-brand-title">
       <div class="hp-wrap">
         <div class="hp-head">
-          <h2 id="hp-brand-title" class="hp-h2">Наши бренды</h2>
+          <h2 id="hp-brand-title" class="hp-h2">Бренды</h2>
           <router-link to="/brands" class="hp-more">Все бренды</router-link>
         </div>
-        <p class="hp-desc">Работаем только с проверенными мировыми производителями</p>
+        <p class="hp-desc">Откройте бренд, чтобы увидеть все его товары в каталоге.</p>
         <ul class="hp-brand-grid">
           <li v-for="brand in brands.slice(0, 12)" :key="brand.id">
             <router-link :to="`/brands/${brand.slug}`" class="hp-brand" :aria-label="brand.name">
@@ -129,12 +130,12 @@
     <section class="hp-cta" aria-labelledby="hp-cta-title">
       <div class="hp-wrap hp-cta-inner">
         <div>
-          <h2 id="hp-cta-title" class="hp-cta-title">Оставьте заявку — свяжемся сегодня</h2>
+          <h2 id="hp-cta-title" class="hp-cta-title">Не знаете, что выбрать?</h2>
           <p class="hp-cta-sub">
-            Бесплатная консультация по подбору оборудования для вашего объекта
+            Опишите объект: площадь, сколько камер нужно, есть ли интернет. Ответит менеджер.
           </p>
         </div>
-        <router-link to="/contact" class="btn hp-cta-btn">Получить консультацию</router-link>
+        <router-link to="/contact" class="btn hp-cta-btn">Написать нам</router-link>
       </div>
     </section>
   </div>
@@ -155,26 +156,27 @@ const banners = ref<Banner[]>([]);
 const loading = ref(true);
 const bannersLoading = ref(true);
 
+// Only what the site really does: no promises the company has not confirmed.
 const features = [
   {
-    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-    title: "Гарантия качества",
-    desc: "Все товары проходят строгий контроль качества перед поступлением на склад. Официальные гарантийные обязательства производителей.",
+    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>`,
+    title: "Найдите товар",
+    desc: "Поиск работает по названию и артикулу.",
   },
   {
-    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-    title: "Быстрая доставка",
-    desc: "Доставка по всей стране в кратчайшие сроки.",
+    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="9"/></svg>`,
+    title: "Сравните модели",
+    desc: "До 4 товаров в одной таблице. Можно оставить только различия.",
   },
   {
-    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-    title: "Экспертная поддержка",
-    desc: "Команда специалистов готова помочь с выбором и установкой.",
+    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12h11L21 7H6"/></svg>`,
+    title: "Отправьте заявку",
+    desc: "Нужны имя и телефон. Платить на сайте не нужно.",
   },
   {
-    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
-    title: "Лучшие цены",
-    desc: "Прямые поставки от производителей обеспечивают конкурентные цены.",
+    icon: `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>`,
+    title: "Менеджер позвонит",
+    desc: "Уточнит наличие и цену, договорится о доставке.",
   },
 ];
 

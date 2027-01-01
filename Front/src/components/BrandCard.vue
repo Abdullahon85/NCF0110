@@ -35,7 +35,7 @@
       </div>
 
       <p v-if="brand.description" class="bc-desc">{{ brand.description }}</p>
-      <p v-else class="bc-desc bc-desc--empty">Продукция бренда</p>
+      <p v-else class="bc-desc bc-desc--empty">Смотреть товары</p>
     </div>
   </div>
 </template>

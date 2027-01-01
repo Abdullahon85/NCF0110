@@ -108,6 +108,6 @@ test("requestText lists the system, and is empty for an empty scene", () => {
   p = place(p, firstFreeSlot(p, "nvr")!, "nvr");
   const text = requestText(p);
   assert.match(text, /^Здравствуйте! Хочу рассчитать систему:\n/);
-  assert.match(text, /— Купольная камера × 3/);
-  assert.match(text, /— Видеорегистратор × 1/);
+  assert.match(text, /Купольная камера: 3 шт/);
+  assert.match(text, /Видеорегистратор: 1 шт/);
 });

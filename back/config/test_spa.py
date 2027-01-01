@@ -14,7 +14,7 @@ class SpaIndexTest(TestCase):
 
     def test_vue_routes_get_index_html(self):
         with override_settings(FRONTEND_DIR=self.tmp.name):
-            for url in ("/", "/catalog", "/product/5", "/admin/login"):
+            for url in ("/", "/catalog", "/brands", "/admin/login"):
                 with self.subTest(url=url):
                     response = self.client.get(url)
                     self.assertEqual(response.status_code, 200)
